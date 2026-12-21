@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Mohammad Rajput (AMRajput) — Cybersecurity &amp; Red Teaming</title>
+  <meta name="description" content="Official portfolio of Ali Mohammad Rajput (AMRajput), BS Cybersecurity student at DHA Suffa University, Karachi. Team Lead @ BLACKSTROKE, SOC Analyst, Ethical Hacking &amp; CCNA Networking." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --border: #232d42;
+      --text: #c8d1e1;
+      --muted: #8896b0;
+      --heading: #f3f6fc;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 1.5rem 0 3.5rem; }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .brand { color: var(--heading); font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap-reverse;
+      margin-bottom: 3rem;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-photo {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { color: var(--heading); font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; margin-bottom: 0.75rem; }
+    h1 span { color: var(--accent); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 680px; margin-bottom: 1.4rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--heading);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #0b0f17; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; border-color: #7dd3fc; }
+
+    /* Sections */
+    section { margin-bottom: 3rem; }
+    h2 {
+      color: var(--heading);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Grid & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h3 { color: var(--heading); font-size: 1.05rem; margin-bottom: 0.45rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .card a { color: var(--accent); text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--heading); font-weight: 600; background: rgba(255, 255, 255, 0.02); }
+    tr:last-child td { border-bottom: none; }
+    .rank { color: var(--green); font-weight: 600; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">AMRajput<span>.sec</span></a>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#ctfs">CTFs</a>
+        <a href="#certs">Certifications</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-text">
+        <div class="badge">BS Cybersecurity · DHA Suffa University, Karachi</div>
+        <h1>Ali Mohammad Rajput <span>(AMRajput)</span></h1>
+        <p>
+          Cybersecurity student, CTF competitor, and Team Lead @ <strong>BLACKSTROKE</strong>. Focused on
+          <strong>SOC Operations</strong>, <strong>Ethical Hacking</strong>, <strong>CCNA Networking</strong>, and
+          hands-on lab documentation.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/alimohammadrajput" target="_blank" rel="noopener">GitHub Portfolio</a>
+          <a class="btn" href="https://www.linkedin.com/in/ali-mohammad-rajput" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://tryhackme.com/p/AMRajput" target="_blank" rel="noopener">TryHackMe</a>
+        </div>
+      </div>
+      <img class="hero-photo" src="1.png" alt="Ali Mohammad Rajput (AMRajput)" />
+    </header>
+
+    <section id="skills">
+      <h2>Core Focus &amp; Lab Stack</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>SOC &amp; Monitoring</h3>
+          <p>Log analysis, alert triage, false-positive verification, and SIEM investigation workflows.</p>
+          <div class="tags">
+            <span class="tag">Splunk</span>
+            <span class="tag">LetsDefend</span>
+            <span class="tag">Windows Event Logs</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Offensive &amp; Recon</h3>
+          <p>Isolated VirtualBox pentesting labs, enumeration, exploitation fundamentals, and CTF solving.</p>
+          <div class="tags">
+            <span class="tag">Kali Linux</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">Enum4linux</span>
+            <span class="tag">Metasploit</span>
+            <span class="tag">OSINT</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Networking (CCNA)</h3>
+          <p>Enterprise topology design, switching, routing, redundancy, and traffic inspection.</p>
+          <div class="tags">
+            <span class="tag">Packet Tracer</span>
+            <span class="tag">VLAN / OSPF</span>
+            <span class="tag">HSRP / NAT</span>
+            <span class="tag">Wireshark</span>
+            <span class="tag">Linux CLI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Repositories</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><a href="https://github.com/alimohammadrajput/techbiz-cybersecurity-internship" target="_blank" rel="noopener">techbiz-cybersecurity-internship</a></h3>
+          <p>
+            Completed remote internships at TechBiz Security across three tracks (SOC Analyst, Ethical Hacking, and CCNA Networking) featuring 54 task PDFs, Splunk capstone auth-log analysis (<code>web-srv-01</code>), LetsDefend triage, and Packet Tracer (<code>.pkt</code>) enterprise labs.
+          </p>
+          <div class="tags">
+            <span class="tag">soc-analyst</span>
+            <span class="tag">ethical-hacking</span>
+            <span class="tag">ccna</span>
+            <span class="tag">networking</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/alimohammadrajput/ctf-writeups" target="_blank" rel="noopener">ctf-writeups</a></h3>
+          <p>
+            Structured Capture The Flag writeups, post-event recaps (TechBiz Security CTF 0.1 and CTF TEKNOFEST 4.0 &times; AIRICE), methodology notes, and reusable competition templates.
+          </p>
+          <div class="tags">
+            <span class="tag">ctf-writeups</span>
+            <span class="tag">penetration-testing</span>
+            <span class="tag">red-team</span>
+            <span class="tag">cybersecurity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ctfs">
+      <h2>CTF Highlights (2026)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Competition</th>
+              <th>Result</th>
+              <th>Role / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TechBiz Security CTF 0.1</td>
+              <td class="rank">3rd Place (Nationwide)</td>
+              <td>Solo (AMRajput) · 12/12 solved · 3,330 pts</td>
+            </tr>
+            <tr>
+              <td>SuperComp 2026 (Bahria Univ.)</td>
+              <td class="rank">5th Place</td>
+              <td>Team Lead · BLACKSTROKE</td>
+            </tr>
+            <tr>
+              <td>E33-CYBERSTRIX 2026 (DSU)</td>
+              <td class="rank">5th Place</td>
+              <td>Team Lead · BLACKSTROKE</td>
+            </tr>
+            <tr>
+              <td>CTF TEKNOFEST 4.0 &times; AIRICE (Air Univ.)</td>
+              <td>13th Place</td>
+              <td>Team Lead · BLACKSTROKE · 230 pts (160 individual)</td>
+            </tr>
+            <tr>
+              <td>HACK THE WEB CTF 2026</td>
+              <td>180 / 1,263</td>
+              <td>Solo (AMRajput)</td>
+            </tr>
+            <tr>
+              <td>CyberSENTS CTF 3.0 (NED Univ.)</td>
+              <td>26th Place</td>
+              <td>Team Lead · BLACKSTROKE</td>
+            </tr>
+            <tr>
+              <td>SecLeaf Q4 Operations CTF</td>
+              <td>185th Place</td>
+              <td>Team Lead · Team Cyphrion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2>Certifications &amp; Training</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Google Cybersecurity Certificate (In Progress)</h3>
+          <p>Completed <em>Foundations of Cybersecurity</em> and <em>Play It Safe: Manage Security Risks</em> via Coursera.</p>
+        </div>
+        <div class="card">
+          <h3>TechBiz Security CTF 0.1</h3>
+          <p>3rd Place Nationwide Certificate — Solo entry as AMRajput (12/12 challenges solved).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Ali Mohammad Rajput (AMRajput) · Karachi, Pakistan</span>
+      <span>
+        <a href="https://github.com/alimohammadrajput">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/ali-mohammad-rajput">LinkedIn</a> ·
+        <a href="https://tryhackme.com/p/AMRajput">TryHackMe</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
