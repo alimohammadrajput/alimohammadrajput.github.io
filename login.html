@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restricted Access | CTF Tools &mdash; AMRajput.sec</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <script>(function(){try{var t=localStorage.getItem('amrajput_theme')||localStorage.getItem('amr_theme')||localStorage.getItem('theme')||localStorage.getItem('site-theme');if(t==='cyber')t='cobalt';if(['emerald','cobalt','crimson','amber','light'].indexOf(t)!==-1)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">&gt;_ <span class="brand-accent">AMRajput</span>.sec</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Portfolio</a>
+        <a href="labs.html">Labs &amp; CCNA</a>
+        <a href="games.html">Mini Games</a>
+        <a href="recruit.html">Recruitment</a>
+        <a href="login.html" class="active" aria-current="page">CTF Tools</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-pill" data-term-open title="Open interactive terminal (Ctrl+`)" aria-label="Open Terminal">&gt;_</button>
+        <button type="button" class="icon-pill hide-sm" id="cmdBtn" data-cmd-open title="Command Palette (Ctrl+K)" aria-label="Open Command Palette">Ctrl+K</button>
+        <div class="theme-dots" id="theme-dots" role="group" aria-label="Theme switcher">
+          <button type="button" class="dot-btn dot-emerald" data-theme-btn="emerald" onclick="setTheme('emerald')" title="Matrix Emerald" aria-label="Emerald theme"></button>
+          <button type="button" class="dot-btn dot-cobalt" data-theme-btn="cobalt" onclick="setTheme('cobalt')" title="Cyber Cobalt" aria-label="Cobalt theme"></button>
+          <button type="button" class="dot-btn dot-crimson" data-theme-btn="crimson" onclick="setTheme('crimson')" title="Red Team Crimson" aria-label="Crimson theme"></button>
+          <button type="button" class="dot-btn dot-amber" data-theme-btn="amber" onclick="setTheme('amber')" title="Tactical Amber" aria-label="Amber theme"></button>
+          <button type="button" class="dot-btn dot-light" data-theme-btn="light" onclick="setTheme('light')" title="Light Mode" aria-label="Light theme"></button>
+        </div>
+        <button type="button" class="icon-pill menu-toggle" data-menu-open aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="mobile-panel-head">
+        <span class="brand">&gt;_ <span class="brand-accent">AMRajput</span>.sec</span>
+        <button type="button" class="icon-pill" data-menu-close aria-label="Close menu">&times;</button>
+      </div>
+      <a href="index.html">Portfolio</a>
+      <a href="labs.html">Labs &amp; CCNA</a>
+      <a href="games.html">Mini Games</a>
+      <a href="recruit.html">Recruitment</a>
+      <a href="login.html" class="active" aria-current="page">CTF Tools</a>
+      <button type="button" class="btn btn-primary" style="margin-top:0.5rem;width:100%;" data-term-open data-menu-close>Open Pop-up Terminal</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="auth-shell card reveal">
+      <span class="chip amber">Restricted Area</span>
+      <h1 style="margin:0.65rem 0 0.3rem;font-size:1.6rem;">CTF Toolkit Login</h1>
+      <p class="muted small" style="margin:0 0 1.35rem;">Authorized team members only. Enter your credentials to unlock all 23 offline CTF &amp; SOC tools for this browser tab.</p>
+
+      <form id="loginForm" onsubmit="return handleToolkitLogin(event)" autocomplete="off">
+        <div class="auth-field">
+          <label for="loginId">Access ID</label>
+          <input id="loginId" class="field" type="text" placeholder="Enter ID" required autofocus autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="auth-field">
+          <label for="loginPass">Password</label>
+          <div class="pw-row">
+            <input id="loginPass" class="field" type="password" placeholder="Enter password" required autocomplete="off" />
+            <button type="button" class="btn btn-ghost" onclick="toggleLoginPw(this)" style="padding:0 0.95rem;white-space:nowrap;">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.4rem;">Unlock CTF Tools</button>
+        <div id="loginErr" class="auth-err" role="alert"></div>
+      </form>
+
+      <p class="muted small" style="margin:1.3rem 0 0;text-align:center;">
+        <a href="index.html">&larr; Back to Portfolio</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <span>&copy; 2026 Ali Mohammad Rajput (<strong>AMRajput.sec</strong>) &middot; <kbd>Ctrl+`</kbd> Terminal &middot; <kbd>Ctrl+K</kbd> Palette</span>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="labs.html">Labs &amp; CCNA</a>
+        <a href="games.html">Mini Games</a>
+        <a href="recruit.html">Recruitment</a>
+        <a href="login.html">CTF Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

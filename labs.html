@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labs &amp; CCNA Networking | AMRajput.sec &mdash; Ali Mohammad Rajput</title>
+  <meta name="description" content="TechBiz Security SOC Analyst, Ethical Hacking, and CCNA Networking labs by Ali Mohammad Rajput (AMRajput), plus an interactive IPv4 CIDR subnet calculator and searchable ports reference." />
+  <meta name="author" content="Ali Mohammad Rajput" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://alimohammadrajput.github.io/labs.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Labs &amp; CCNA Networking | AMRajput.sec" />
+  <meta property="og:description" content="SOC Analyst, Ethical Hacking, and CCNA Packet Tracer labs plus client-side CIDR calculator and common ports reference." />
+  <meta property="og:url" content="https://alimohammadrajput.github.io/labs.html" />
+  <meta property="og:image" content="https://alimohammadrajput.github.io/1.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@_AMRajput_" />
+  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <script>(function(){try{var t=localStorage.getItem('amrajput_theme')||localStorage.getItem('amr_theme')||localStorage.getItem('theme')||localStorage.getItem('site-theme');if(t==='cyber')t='cobalt';if(['emerald','cobalt','crimson','amber','light'].indexOf(t)!==-1)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">&gt;_ <span class="brand-accent">AMRajput</span>.sec</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Portfolio</a>
+        <a href="labs.html" class="active" aria-current="page">Labs &amp; CCNA</a>
+        <a href="games.html">Mini Games</a>
+        <a href="recruit.html">Recruitment</a>
+        <a href="login.html">CTF Tools</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-pill" data-term-open title="Open interactive terminal (Ctrl+`)" aria-label="Open Terminal">&gt;_</button>
+        <button type="button" class="icon-pill hide-sm" id="cmdBtn" data-cmd-open title="Command Palette (Ctrl+K)" aria-label="Open Command Palette">Ctrl+K</button>
+        <div class="theme-dots" id="theme-dots" role="group" aria-label="Theme switcher">
+          <button type="button" class="dot-btn dot-emerald" data-theme-btn="emerald" onclick="setTheme('emerald')" title="Matrix Emerald" aria-label="Emerald theme"></button>
+          <button type="button" class="dot-btn dot-cobalt" data-theme-btn="cobalt" onclick="setTheme('cobalt')" title="Cyber Cobalt" aria-label="Cobalt theme"></button>
+          <button type="button" class="dot-btn dot-crimson" data-theme-btn="crimson" onclick="setTheme('crimson')" title="Red Team Crimson" aria-label="Crimson theme"></button>
+          <button type="button" class="dot-btn dot-amber" data-theme-btn="amber" onclick="setTheme('amber')" title="Tactical Amber" aria-label="Amber theme"></button>
+          <button type="button" class="dot-btn dot-light" data-theme-btn="light" onclick="setTheme('light')" title="Light Mode" aria-label="Light theme"></button>
+        </div>
+        <button type="button" class="icon-pill menu-toggle" data-menu-open aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="mobile-panel-head">
+        <span class="brand">&gt;_ <span class="brand-accent">AMRajput</span>.sec</span>
+        <button type="button" class="icon-pill" data-menu-close aria-label="Close menu">&times;</button>
+      </div>
+      <a href="index.html">Portfolio</a>
+      <a href="labs.html" class="active" aria-current="page">Labs &amp; CCNA</a>
+      <a href="games.html">Mini Games</a>
+      <a href="recruit.html">Recruitment</a>
+      <a href="login.html">CTF Tools</a>
+      <button type="button" class="btn btn-primary" style="margin-top:0.5rem;width:100%;" data-term-open data-menu-close>Open Pop-up Terminal</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="page-hero reveal">
+      <span class="chip accent">TechBiz Security &middot; Nov&ndash;Dec 2026</span>
+      <h1>Labs, CCNA &amp; Networking</h1>
+      <p class="muted lead">Documentation from all three concurrent remote internship tracks plus handy client-side CCNA networking utilities.</p>
+    </section>
+
+    <section class="section grid-3 reveal">
+      <article class="card">
+        <span class="chip green">Track 01</span>
+        <h2 class="card-h2">SOC Analyst</h2>
+        <p class="muted small">Alert triage, incident notes, and auth-log investigation stored in <code>01-soc-analyst/</code>.</p>
+        <ul class="list-clean small">
+          <li>LetsDefend alert investigation (<code>SOC113</code>)</li>
+          <li>Splunk capstone: <code>soc_capstone_auth.log</code> on <code>web-srv-01</code></li>
+          <li>SSH brute-force &amp; sudo triage workflows</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="chip accent">Track 02</span>
+        <h2 class="card-h2">Ethical Hacking</h2>
+        <p class="muted small">Structured offensive lab documentation stored in <code>02-ethical-hacking/</code>.</p>
+        <ul class="list-clean small">
+          <li>Reconnaissance &amp; web security fundamentals</li>
+          <li>Task PDFs &amp; lab writeups</li>
+          <li>SSRF &amp; Boolean Blind SQLi notes in <code>ctf-writeups</code></li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="chip amber">Track 03</span>
+        <h2 class="card-h2">CCNA Networking</h2>
+        <p class="muted small">Cisco Packet Tracer labs and routing topologies stored in <code>03-ccna-networking/</code>.</p>
+        <ul class="list-clean small">
+          <li>Packet Tracer (<code>.pkt</code>) topology files</li>
+          <li>IPv4 addressing, subnetting &amp; switching labs</li>
+          <li>Paired with Cisco Networking Academy &amp; DSU coursework</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section grid-2 reveal">
+      <div class="card">
+        <h2>IPv4 / CIDR Subnet Calculator</h2>
+        <p class="muted small">Quick offline subnetting helper for CCNA labs and CTFs. Paste <code>192.168.10.45/26</code> directly into the IP box or edit both fields.</p>
+        <div class="inline-form">
+          <input id="subIp" type="text" class="field field-mono" value="192.168.10.45" placeholder="IPv4 address or CIDR" style="flex:1;min-width:160px;" oninput="calcSubnet()" />
+          <input id="subCidr" type="text" class="field field-mono" value="26" placeholder="CIDR" style="width:82px;" oninput="calcSubnet()" />
+          <button type="button" class="btn btn-primary" onclick="calcSubnet()">Calc</button>
+          <button type="button" class="btn btn-ghost" onclick="copyText((document.getElementById('subOut')||{}).textContent||'', this)">Copy</button>
+        </div>
+        <pre id="subOut" class="log-box"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Lab Repositories &amp; Toolkit</h2>
+        <p class="muted small">Every documented task PDF, Packet Tracer <code>.pkt</code> file, and log file lives cleanly inside GitHub. Need the auth log grepper, reverse shell generator, CVSS estimator, or 36-layer magic decoder? Open CTF Tools.</p>
+        <div class="cta-row">
+          <a href="https://github.com/alimohammadrajput/techbiz-cybersecurity-internship" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Internship Repo</a>
+          <a href="login.html" class="btn btn-ghost">Open CTF Toolkit</a>
+          <button type="button" class="btn btn-ghost" data-term-open>Pop-up Terminal</button>
+        </div>
+        <div class="tag-list" style="margin-top:1.15rem;">
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">IPv4 / CIDR</span>
+          <span class="tag">Splunk</span>
+          <span class="tag">LetsDefend</span>
+          <span class="tag">TCP / UDP</span>
+          <span class="tag">Auth Logs</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head">
+        <h2 class="section-title">Common Ports Cheat Sheet</h2>
+        <input id="portSearch" type="search" class="field" placeholder="Filter (e.g. 22, DNS, SMB, TLS)..." style="min-width:240px;max-width:340px;" oninput="filterPorts()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Port</th>
+              <th>Protocol</th>
+              <th>Service</th>
+              <th>Security Note</th>
+            </tr>
+          </thead>
+          <tbody id="portRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <span>&copy; 2026 Ali Mohammad Rajput (<strong>AMRajput.sec</strong>) &middot; <kbd>Ctrl+`</kbd> Terminal &middot; <kbd>Ctrl+K</kbd> Palette</span>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="labs.html">Labs &amp; CCNA</a>
+        <a href="games.html">Mini Games</a>
+        <a href="recruit.html">Recruitment</a>
+        <a href="login.html">CTF Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/labs.js"></script>
+</body>
+</html>

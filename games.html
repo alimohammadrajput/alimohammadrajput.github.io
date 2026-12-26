@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Games Arcade | AMRajput.sec &mdash; Ali Mohammad Rajput</title>
+  <meta name="description" content="Play browser-based cybersecurity mini games by Ali Mohammad Rajput (AMRajput): 3-stage Mini CTF, Ports Quiz, Phishing URL Spotter, and Linux CLI Drill." />
+  <meta name="author" content="Ali Mohammad Rajput" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://alimohammadrajput.github.io/games.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mini Games Arcade | AMRajput.sec" />
+  <meta property="og:description" content="3-Stage Mini CTF, Port Quiz, Phish Spotter, and Linux CLI Drill — 100% offline in your browser." />
+  <meta property="og:url" content="https://alimohammadrajput.github.io/games.html" />
+  <meta property="og:image" content="https://alimohammadrajput.github.io/1.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@_AMRajput_" />
+  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <script>(function(){try{var t=localStorage.getItem('amrajput_theme')||localStorage.getItem('amr_theme')||localStorage.getItem('theme')||localStorage.getItem('site-theme');if(t==='cyber')t='cobalt';if(['emerald','cobalt','crimson','amber','light'].indexOf(t)!==-1)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">&gt;_ <span class="brand-accent">AMRajput</span>.sec</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Portfolio</a>
+        <a href="labs.html">Labs &amp; CCNA</a>
+        <a href="games.html" class="active" aria-current="page">Mini Games</a>
+        <a href="recruit.html">Recruitment</a>
+        <a href="login.html">CTF Tools</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-pill" data-term-open title="Open interactive terminal (Ctrl+`)" aria-label="Open Terminal">&gt;_</button>
+        <button type="button" class="icon-pill hide-sm" id="cmdBtn" data-cmd-open title="Command Palette (Ctrl+K)" aria-label="Open Command Palette">Ctrl+K</button>
+        <div class="theme-dots" id="theme-dots" role="group" aria-label="Theme switcher">
+          <button type="button" class="dot-btn dot-emerald" data-theme-btn="emerald" onclick="setTheme('emerald')" title="Matrix Emerald" aria-label="Emerald theme"></button>
+          <button type="button" class="dot-btn dot-cobalt" data-theme-btn="cobalt" onclick="setTheme('cobalt')" title="Cyber Cobalt" aria-label="Cobalt theme"></button>
+          <button type="button" class="dot-btn dot-crimson" data-theme-btn="crimson" onclick="setTheme('crimson')" title="Red Team Crimson" aria-label="Crimson theme"></button>
+          <button type="button" class="dot-btn dot-amber" data-theme-btn="amber" onclick="setTheme('amber')" title="Tactical Amber" aria-label="Amber theme"></button>
+          <button type="button" class="dot-btn dot-light" data-theme-btn="light" onclick="setTheme('light')" title="Light Mode" aria-label="Light theme"></button>
+        </div>
+        <button type="button" class="icon-pill menu-toggle" data-menu-open aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="mobile-panel-head">
+        <span class="brand">&gt;_ <span class="brand-accent">AMRajput</span>.sec</span>
+        <button type="button" class="icon-pill" data-menu-close aria-label="Close menu">&times;</button>
+      </div>
+      <a href="index.html">Portfolio</a>
+      <a href="labs.html">Labs &amp; CCNA</a>
+      <a href="games.html" class="active" aria-current="page">Mini Games</a>
+      <a href="recruit.html">Recruitment</a>
+      <a href="login.html">CTF Tools</a>
+      <button type="button" class="btn btn-primary" style="margin-top:0.5rem;width:100%;" data-term-open data-menu-close>Open Pop-up Terminal</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="page-hero reveal">
+      <span class="chip green">Offline Security Arcade</span>
+      <h1>Cybersecurity Mini Games</h1>
+      <p class="muted lead">Warm up before a CTF with quick client-side drills: a 3-stage Mini CTF, ports quiz, phishing URL spotter, and Linux CLI practice.</p>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head">
+        <h2 class="section-title">3-Stage Mini CTF</h2>
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <span id="ctfProgress" class="chip accent">0 / 3 Solved</span>
+          <button type="button" class="pill-btn" onclick="resetMiniCtf && resetMiniCtf()">Reset Progress</button>
+        </div>
+      </div>
+      <div id="ctfStages" class="stack-gap"></div>
+    </section>
+
+    <section class="section grid-3 reveal">
+      <article class="card game-card">
+        <div class="detect-head">
+          <h2 style="margin:0;font-size:1.15rem;">Port Number Quiz</h2>
+          <span id="portScore" class="chip amber">Score: 0 | Streak: 0</span>
+        </div>
+        <p id="portQ" class="game-q"></p>
+        <div id="portOpts" class="quiz-grid"></div>
+        <div id="portMsg" class="small muted game-msg"></div>
+        <button type="button" class="btn btn-ghost" onclick="nextPortQ()" style="margin-top:auto;">Next Port Question &rarr;</button>
+      </article>
+
+      <article class="card game-card">
+        <div class="detect-head">
+          <h2 style="margin:0;font-size:1.15rem;">Phish Spotter</h2>
+          <span id="phishScore" class="chip accent">Score: 0 / 6</span>
+        </div>
+        <pre id="phishUrl" class="log-box" style="margin:0.4rem 0 0.75rem;"></pre>
+        <div class="cta-row" style="margin:0;">
+          <button type="button" class="btn btn-ghost" onclick="answerPhish('legit')" style="flex:1;">Legit</button>
+          <button type="button" class="btn btn-danger" onclick="answerPhish('phish')" style="flex:1;">Phishing</button>
+        </div>
+        <div id="phishMsg" class="small muted game-msg"></div>
+        <button type="button" class="btn btn-ghost" onclick="nextPhish()" style="margin-top:auto;">Next URL &rarr;</button>
+      </article>
+
+      <article class="card game-card">
+        <div class="detect-head">
+          <h2 style="margin:0;font-size:1.15rem;">Linux CLI Drill</h2>
+          <span id="cliScore" class="chip green">Score: 0</span>
+        </div>
+        <p id="cliQ" class="game-q"></p>
+        <div id="cliOpts" class="quiz-grid"></div>
+        <div id="cliMsg" class="small muted game-msg"></div>
+        <button type="button" class="btn btn-ghost" onclick="nextCliQ()" style="margin-top:auto;">Next CLI Question &rarr;</button>
+      </article>
+    </section>
+
+    <section class="section card reveal" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0 0 0.2rem;">Want the hidden Terminal CTF?</h2>
+        <p class="muted small" style="margin:0;">Open the pop-up terminal and run <code>ls -la</code> to uncover the hidden challenge.</p>
+      </div>
+      <div class="cta-row" style="margin:0;">
+        <button type="button" class="btn btn-primary" data-term-open>Launch Pop-up Terminal</button>
+        <a href="login.html" class="btn btn-ghost">Unlock CTF Tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <span>&copy; 2026 Ali Mohammad Rajput (<strong>AMRajput.sec</strong>) &middot; <kbd>Ctrl+`</kbd> Terminal &middot; <kbd>Ctrl+K</kbd> Palette</span>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="labs.html">Labs &amp; CCNA</a>
+        <a href="games.html">Mini Games</a>
+        <a href="recruit.html">Recruitment</a>
+        <a href="login.html">CTF Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>
